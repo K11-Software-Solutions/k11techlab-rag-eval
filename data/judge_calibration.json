@@ -1,0 +1,32 @@
+[
+  {
+    "id": "judge-paraphrase", "question": "What is the latest I should request boarding help?",
+    "chunk_ids": ["step-free#1"], "citation": "step-free#1",
+    "text": "Ask no later than one day before your departure.", "expected_verdict": "supported"
+  },
+  {
+    "id": "judge-wrong-fee", "question": "Is there a charge for a refund?",
+    "chunk_ids": ["refund-policy#1"], "citation": "refund-policy#1",
+    "text": "A standard ticket refund always has a service fee.", "expected_verdict": "contradicted"
+  },
+  {
+    "id": "judge-invented-policy", "question": "What happens to bike reservations?",
+    "chunk_ids": ["bike-guide#1"], "citation": "bike-guide#1",
+    "text": "Bike reservations are reimbursed if it rains.", "expected_verdict": "unsupported"
+  },
+  {
+    "id": "judge-wrong-citation", "question": "Does the kiosk accept cash?",
+    "chunk_ids": ["north-terminal#1", "north-terminal#2"], "citation": "north-terminal#1",
+    "text": "The ticket kiosk does not accept cash.", "expected_verdict": "unsupported"
+  },
+  {
+    "id": "judge-specific-contradiction", "question": "Can the ticket kiosk take a cash payment?",
+    "chunk_ids": ["north-terminal#2"], "citation": "north-terminal#2",
+    "text": "Yes, you can buy a ticket for cash at the kiosk.", "expected_verdict": "contradicted"
+  },
+  {
+    "id": "judge-inference", "question": "Where will my approved refund go?",
+    "chunk_ids": ["refund-policy#2"], "citation": "refund-policy#2",
+    "text": "If you paid with a debit card, your approved refund goes back to that debit card.", "expected_verdict": "supported"
+  }
+]

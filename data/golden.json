@@ -1,0 +1,37 @@
+[
+  {
+    "id": "refund-window", "slice": "current-policy",
+    "question": "How many calendar days after purchase do I have to request a refund for an unused standard ticket, and is there a service fee?",
+    "outcome": "answer", "required_chunks": ["refund-policy#1"],
+    "required_points": ["Request within 14 calendar days of purchase.", "There is no refund service fee."]
+  },
+  {
+    "id": "bike-rules", "slice": "multiple-facts",
+    "question": "When can I take a bicycle on the ferry, and do I have to reserve a bike space?",
+    "outcome": "answer", "required_chunks": ["bike-guide#1"],
+    "required_points": ["Only off-peak sailings permit bicycles.", "A reserved space is required for every bicycle."]
+  },
+  {
+    "id": "cash-and-hours", "slice": "multiple-passages",
+    "question": "When are the North terminal desk hours, and where can I pay cash for tickets there?",
+    "outcome": "answer", "required_chunks": ["north-terminal#1", "north-terminal#2"],
+    "required_points": ["The staffed desk is open 09:00-17:00 local time daily.", "Pay cash at the staffed desk, not the cards-only kiosk."]
+  },
+  {
+    "id": "step-free-assistance", "slice": "direct-fact",
+    "question": "How early must I request step-free boarding assistance before departure?",
+    "outcome": "answer", "required_chunks": ["step-free#1"],
+    "required_points": ["Request step-free boarding assistance at least 24 hours before departure."]
+  },
+  {
+    "id": "missing-contact", "slice": "insufficient-evidence",
+    "question": "What is the email address for ferry lost property?",
+    "outcome": "abstain", "required_chunks": [], "required_points": []
+  },
+  {
+    "id": "wrong-premise", "slice": "bounded-inference",
+    "question": "Is an unused standard ticket eligible for a refund 20 calendar days after purchase?",
+    "outcome": "answer", "required_chunks": ["refund-policy#1"],
+    "required_points": ["No. At 20 calendar days it is outside the 14-day window."]
+  }
+]

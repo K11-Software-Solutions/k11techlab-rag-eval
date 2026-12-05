@@ -1,0 +1,35 @@
+name: Offline RAG Eval
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline tests and RAG gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Verify evaluator and mocked live transport
+        run: python -B -m unittest discover -v
+      - name: Verify known bad replay is rejected
+        shell: bash
+        run: |
+          status=0
+          python -B run_rag_eval.py --regressed --report "$RUNNER_TEMP/rejected.json" >/dev/null || status=$?
+          if [[ "$status" != 1 ]]; then
+            printf 'Expected quality rejection (exit 1); got %s.\n' "$status" >&2
+            exit 1
+          fi
+      - name: Evaluate the baseline through the reusable action
+        uses: ./

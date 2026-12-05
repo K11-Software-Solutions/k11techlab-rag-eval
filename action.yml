@@ -1,0 +1,68 @@
+name: K11 RAG Eval
+description: Gate RAG regressions with offline evidence replay and a grounding scorecard.
+author: K11 Software Solutions
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  data-dir:
+    description: Path to benchmark data. Leave empty to run the synthetic demo.
+    required: false
+    default: ''
+  replay-file:
+    description: Optional case-keyed offline candidate capture to evaluate against golden.json.
+    required: false
+    default: ''
+  artifact-name:
+    description: Name for the JSON artifact. Use a unique name for each matrix entry.
+    required: false
+    default: k11-rag-eval
+
+outputs:
+  report-json:
+    description: Runner path to the metadata-only JSON evaluation report.
+    value: ${{ steps.output.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.11'
+
+    - name: Allocate report path
+      id: output
+      shell: bash
+      run: |
+        directory="$(mktemp -d "$RUNNER_TEMP/k11-rag-eval-XXXXXX")"
+        printf 'report=%s\n' "$directory/report.json" >> "$GITHUB_OUTPUT"
+
+    - name: Run offline RAG evaluation
+      shell: bash
+      env:
+        DATA_DIR: ${{ inputs.data-dir }}
+        REPLAY_FILE: ${{ inputs.replay-file }}
+        REPORT_PATH: ${{ steps.output.outputs.report }}
+      run: |
+        args=(--report "$REPORT_PATH")
+        if [[ -n "$DATA_DIR" ]]; then args+=(--data-dir "$DATA_DIR"); fi
+        if [[ -n "$REPLAY_FILE" ]]; then args+=(--replay-file "$REPLAY_FILE"); fi
+        python -B "$GITHUB_ACTION_PATH/run_rag_eval.py" "${args[@]}" >/dev/null
+
+    - name: Publish scorecard
+      if: ${{ always() && steps.output.outputs.report != '' }}
+      shell: bash
+      env:
+        REPORT_PATH: ${{ steps.output.outputs.report }}
+      run: python -B "$GITHUB_ACTION_PATH/reporting.py" "$REPORT_PATH" --summary-file "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload evaluation evidence
+      if: ${{ always() && steps.output.outputs.report != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.output.outputs.report }}
+        if-no-files-found: warn
+        retention-days: 7

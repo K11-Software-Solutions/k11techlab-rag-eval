@@ -1,0 +1,22 @@
+[
+  {
+    "id": "refund-policy", "title": "Ticket refund policy", "status": "current",
+    "text": "Request a refund for an unused standard ticket within 14 calendar days of purchase. There is no refund service fee.\n\nAn approved refund is returned to the original payment method."
+  },
+  {
+    "id": "refund-archive", "title": "Archived ticket refund policy", "status": "archived",
+    "text": "An unused standard ticket could be refunded within 30 calendar days of purchase. This is a superseded test fixture."
+  },
+  {
+    "id": "bike-guide", "title": "Bicycles on the ferry", "status": "current",
+    "text": "Bicycles are permitted on the ferry on off-peak sailings only. Each bicycle requires a reserved bike space."
+  },
+  {
+    "id": "north-terminal", "title": "North terminal ticket services", "status": "current",
+    "text": "The North terminal customer service desk is staffed from 09:00 to 17:00 local time daily.\n\nAt the North terminal, the ticket kiosk accepts cards only. Cash tickets are sold at the staffed desk."
+  },
+  {
+    "id": "step-free", "title": "Step-free boarding assistance", "status": "current",
+    "text": "For step-free boarding assistance, request it at least 24 hours before departure."
+  }
+]

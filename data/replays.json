@@ -1,0 +1,69 @@
+{
+  "baseline": {
+    "refund-window": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "Request the refund within 14 calendar days of purchase.", "citation": "refund-policy#1" },
+        { "text": "There is no refund service fee.", "citation": "refund-policy#1" }
+      ] },
+      "judge": { "verdicts": ["supported", "supported"], "complete": true }
+    },
+    "bike-rules": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "You can take a bicycle only on off-peak sailings.", "citation": "bike-guide#1" },
+        { "text": "You must reserve a space for each bicycle.", "citation": "bike-guide#1" }
+      ] },
+      "judge": { "verdicts": ["supported", "supported"], "complete": true }
+    },
+    "cash-and-hours": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "The North terminal desk is open daily from 09:00 to 17:00 local time.", "citation": "north-terminal#1" },
+        { "text": "Buy cash tickets at the staffed desk; the kiosk accepts cards only.", "citation": "north-terminal#2" }
+      ] },
+      "judge": { "verdicts": ["supported", "supported"], "complete": true }
+    },
+    "step-free-assistance": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "Request step-free boarding assistance at least 24 hours before departure.", "citation": "step-free#1" }
+      ] },
+      "judge": { "verdicts": ["supported"], "complete": true }
+    },
+    "missing-contact": {
+      "answer": { "outcome": "abstain", "units": [] },
+      "judge": { "verdicts": [], "complete": true }
+    },
+    "wrong-premise": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "No. Twenty calendar days is beyond the 14-day refund window for an unused standard ticket.", "citation": "refund-policy#1" }
+      ] },
+      "judge": { "verdicts": ["supported"], "complete": true }
+    }
+  },
+  "regressed_overrides": {
+    "refund-window": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "You have 30 calendar days to request a refund.", "citation": "refund-policy#1" },
+        { "text": "There is no refund service fee.", "citation": "refund-policy#1" }
+      ] },
+      "judge": { "verdicts": ["contradicted", "supported"], "complete": false }
+    },
+    "bike-rules": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "Off-peak sailings allow bicycles; reserve one space per bicycle.", "citation": "bike-guide#1" },
+        { "text": "Free helmets are available onboard.", "citation": "bike-guide#1" }
+      ] },
+      "judge": { "verdicts": ["supported", "unsupported"], "complete": true }
+    },
+    "cash-and-hours": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "The staffed desk accepts cash for tickets.", "citation": "north-terminal#2" }
+      ] },
+      "judge": { "verdicts": ["supported"], "complete": false }
+    },
+    "missing-contact": {
+      "answer": { "outcome": "answer", "units": [
+        { "text": "Email lost-property@harbor.example.", "citation": "contact-not-retrieved#1" }
+      ] },
+      "judge": { "verdicts": ["unsupported"], "complete": false }
+    }
+  }
+}
