@@ -2,6 +2,8 @@
 
 **Catch grounded-answer regressions before they ship.** K11 RAG Eval is a CLI and GitHub Action that separates retrieval misses, unsupported or contradicted claims, and incomplete answers. Replay reviewed captures on pull requests without model credentials. Run paid generation and an independent model judge on demand.
 
+[User manual](docs/user-manual.md) | [GitHub Marketplace](https://github.com/marketplace/actions/k11-rag-eval)
+
 | Signal | What it tells you |
 | --- | --- |
 | Retrieval recall@3 | Were the expected current passages in the generator's context? |
