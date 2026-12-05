@@ -90,3 +90,7 @@ Live requests go to OpenAI and can incur charges. Scope budgets count requests, 
 ## Exit Codes and Limits
 
 `0` = selected scope passed. `1` = quality gate rejected. `2` = configuration, data, transport, or schema error. A single smoke pass is not a suite result. The default corpus uses local BM25, not vector search or an external chatbot endpoint. Live calibration evaluates supported, unsupported and contradicted claim labels; a small calibration set does not establish production reliability or score completeness. See the [launch brief](docs/marketplace.md) for product positioning and the release checklist.
+
+## License
+
+[Apache License 2.0](LICENSE).
